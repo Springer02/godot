@@ -6848,6 +6848,13 @@ String TextEdit::get_word(int p_line, int p_column) const {
 	return String();
 }
 
+int TextEdit::_get_control_height() const {
+	int control_height = get_size().height - _get_current_stylebox()->get_minimum_size().height;
+	if (h_scroll->is_visible_in_tree()) {
+		control_height -= h_scroll->get_size().height;
+	}
+	return control_height;
+}
 Point2i TextEdit::get_line_column_at_pos(const Point2i &p_pos, bool p_clamp_line, bool p_clamp_column) const {
 	Ref<StyleBox> style = _get_current_stylebox();
 	const int default_line_height = _get_default_line_height();
@@ -8471,7 +8478,7 @@ void TextEdit::set_line_as_last_visible(int p_line, int p_wrap_index) {
 		set_v_scroll(0);
 		return;
 	}
-
+	int visible_lines = get_visible_line_count() + 1;
 	Point2i next_line = get_next_visible_line_index_offset_from(p_line, p_wrap_index, -visible_lines);
 	int first_line = p_line - next_line.x + 1;
 
@@ -10671,6 +10678,8 @@ void TextEdit::_update_wrap_at_column(bool p_force) {
 			_update_scrollbars();
 		}
 	}
+	int first_vis_line = get_first_visible_line();
+	int first_vis_wrap_offset = first_visible_line_wrap_ofs;
 
 	// Keep the first visible line the same when updating the wrapping.
 	first_vis_wrap_offset = MIN(first_vis_wrap_offset, get_line_wrap_count(first_vis_line));

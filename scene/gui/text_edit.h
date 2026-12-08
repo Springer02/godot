@@ -721,6 +721,7 @@ private:
 
 	void _update_scrollbars();
 	int _get_control_height() const;
+	double _get_text_area_height() const;
 	int _get_default_line_height() const;
 	int _get_line_extra_top_margin(int p_line, int p_wrap_index) const;
 	int _get_line_extra_bottom_margin(int p_line, int p_wrap_index) const;
