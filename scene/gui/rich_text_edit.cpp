@@ -4283,6 +4283,7 @@ void RichTextEdit::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_current_font_size"), &RichTextEdit::get_current_font_size);
 	ClassDB::bind_method(D_METHOD("increase_indent"), &RichTextEdit::increase_indent);
 	ClassDB::bind_method(D_METHOD("decrease_indent"), &RichTextEdit::decrease_indent);
+	ClassDB::bind_method(D_METHOD("get_line_bbc","line"), &RichTextEdit::get_line_bbc);
 
 	BIND_ENUM_CONSTANT(LINK_ACTIVATION_AUTO);
 	BIND_ENUM_CONSTANT(LINK_ACTIVATION_CTRL_CLICK);
@@ -4329,6 +4330,23 @@ void RichTextEdit::_bind_methods() {
 		ThemeDB::get_singleton()->bind_class_item(Theme::DATA_TYPE_CONSTANT, get_class_static(), name, name, registered_only);
 	}
 }
+
+//Aditions
+String RichTextEdit::get_line_bbc(int line)
+{
+	Paragraph myparagraph = paragraphs[line];
+	String result = "";
+	int b = myparagraph.objects.size()-1;
+	int i = 0;
+	for (i; i < b; i++)
+	{
+		result += myparagraph.objects[i].raw_bbcode;
+	}
+	return result;
+}
+
+//End Additions
+
 
 RichTextEdit::RichTextEdit() {
 	styles.push_back(TextStyle());
