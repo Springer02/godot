@@ -121,13 +121,6 @@ public:
 private:
 	Dictionary decoration_paint;
 
-	/* Syntax highlighting. */
-	Ref<SyntaxHighlighter> syntax_highlighter;
-	HashMap<int, LocalVector<Pair<int64_t, Color>>> syntax_highlighting_cache;
-
-	bool _update_line_syntax_highlighting(int p_line);
-	void _clear_syntax_highlighting_cache();
-	void _syntax_highlighter_changed();
 	// Formatting of text removed by an edit, so undo and redo can restore it
 	// when TextEdit puts the same text back at the same place.
 	struct RemovedFragment {

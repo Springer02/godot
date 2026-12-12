@@ -70,6 +70,7 @@
 #include "scene/gui/label.h"
 #include "scene/gui/line_edit.h"
 #include "scene/gui/link_button.h"
+#include "scene/gui/markdown_edit.h"
 #include "scene/gui/margin_container.h"
 #include "scene/gui/menu_bar.h"
 #include "scene/gui/menu_button.h"
@@ -553,6 +554,7 @@ void register_scene_types() {
 	GDREGISTER_CLASS(RichTextEdit);
 	GDREGISTER_CLASS(RichTextEditToolbar);
 	GDREGISTER_CLASS(CodeEdit);
+	GDREGISTER_CLASS(MarkdownEdit);
 	GDREGISTER_CLASS(SyntaxHighlighter);
 	GDREGISTER_CLASS(CodeHighlighter);
 
